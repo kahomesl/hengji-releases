@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8faff">
+<title>衡记 · Android 个人账本</title>
+<meta name="description" content="收支、存款与投资，放在同一本账里。支持多币种账户、定期存单和持仓跟踪。无需注册，数据在本机加密保存，全部功能免费。">
+<meta property="og:title" content="衡记 · Android 个人账本">
+<meta property="og:image" content="https://kahomesl.github.io/hengji-releases/cover.png">
+<meta property="og:description" content="从日常花销，到每一笔投资。查看五个真实界面，下载 Android 正式版。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%235d54e9%22%20d%3D%22M0%2011L25%200v13L0%2024zM0%2030l25-11v13L0%2043zM29%2012L54%201v32L29%2044z%22%2F%3E%3Cpath%20fill%3D%22%239793fe%22%20d%3D%22M7%2046l47-7v6L7%2054z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0a2540;--copy:#4b627b;--accent:#574be3;--line:#dce5f0;--ease:cubic-bezier(.2,.74,.25,1);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);scroll-behavior:smooth;scroll-padding-top:18px}
+body,h1,h2,p,figure,ol{margin:0}
+a{color:inherit;text-decoration:none}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7868f9;outline-offset:5px;border-radius:6px}
+svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,88%);margin:auto}
+.mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#fff 16%,#f6f9ff 65%,#eceeff)}
+.mast:before,.mast:after{position:absolute;content:"";inset:0;pointer-events:none;z-index:-1}
+.mast:before{background:linear-gradient(90deg,#45619f10 1px,transparent 1px) center/44px 44px,linear-gradient(#45619f10 1px,transparent 1px) center/44px 44px;mask-image:linear-gradient(120deg,transparent 16%,#000 69%,transparent)}
+.mast:after{background:linear-gradient(0deg,#f1f5fd,transparent 18%)}
+.ribbons{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.ribbons i{position:absolute;bottom:3%;left:25%;width:115%;height:44%;transform-origin:top left;transform:skewY(-19deg);background:linear-gradient(112deg,#e1e9fe00 3%,#adc2fc 35%,#948efb 49%,#7663ef 65%,#b594fd 75%)}
+.ribbons i:nth-child(2){bottom:13%;left:38%;height:19%;background:linear-gradient(95deg,#a0e1ff00,#72ccff 24%,#786dff44 58%)}
+.ribbons i:nth-child(3){bottom:-10%;left:39%;height:24%;background:linear-gradient(96deg,#d1e8ff00,#d7e8ff 22%,#b7b2ffcc 42%,#fff5 65%)}
+header,nav,.logo,.action,.call,.row,.jump,.footer,.control,.viewerbar{display:flex;align-items:center}
+header,.row,.viewerbar,.footer{justify-content:space-between}
+header{height:88px}
+.logo{gap:11px;font-size:25px;font-weight:800;letter-spacing:.025em;line-height:1.2;width:fit-content}
+.logo svg{width:34px;height:34px;stroke:none}
+nav{gap:38px;font-size:15px;font-weight:560}
+nav a,.jump,.footlink{transition:color .2s}
+nav a:hover,.jump:hover,.footlink:hover{color:var(--accent)}
+.jump{gap:7px;font-size:15px;font-weight:600}
+.jump svg{transition:transform .25s var(--ease)}
+.jump:hover svg{transform:translateX(3px)}
+.ghost,.action,.round{transition:transform .22s var(--ease),box-shadow .22s,background-color .2s}
+.ghost,.round{background:#ffffffcf;box-shadow:inset 0 1px 1px #fff,0 1px 2px #102b5120,0 5px 15px #102b5109;border:1px solid #d9e1f2aa}
+.ghost{font-family:inherit;display:inline-flex;align-items:center;gap:7px;line-height:1.4;padding:9px 16px;border-radius:22px}
+.ghost svg{width:16px;height:16px}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;min-height:clamp(608px,49vw,748px);padding-block:26px 64px}
+.copy{position:relative;z-index:1;padding-bottom:4%}
+.eyebrow{font-size:13px;letter-spacing:.115em;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:27px;height:2px;background:currentColor}
+h1{font-size:clamp(48px,5.05vw,72px);font-weight:780;line-height:1.22;letter-spacing:-.048em;margin:22px 0 25px}
+h1 span{color:#5d54e9;background:linear-gradient(115deg,#475de6,#6254ec 64%,#8056db);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:var(--copy);font-size:clamp(16px,1.35vw,19px);line-height:1.85;max-width:24em;text-wrap:pretty}
+.call{gap:30px;margin:36px 0 17px}
+.action{width:fit-content;gap:10px;font-size:17px;line-height:1.4;font-weight:650;color:white;padding:15px 26px;border-radius:13px;background:linear-gradient(116deg,#7063ff 0%,#5243d4 100%);box-shadow:inset 0 1px 1px #ffffff59,inset 0 -1px 2px #3733b052,0 8px 21px -5px #4b43cf57,0 2px 4px #4840b22b}
+.meta{font-size:13px;color:#566983;letter-spacing:.02em}
+.pair{position:relative;width:100%;aspect-ratio:1/1.05;isolation:isolate;user-select:none}
+.device{border-radius:10.3%/4.75%;padding:1.3%;background:linear-gradient(122deg,#a1a6bd 2%,#323346 10%,#111522 40%,#6c6d81 60%,#1a1a2b 86%,#41445a);box-shadow:0 2px 3px #17214428,0 24px 48px -12px #23346445,0 52px 82px -40px #191c6733,inset 0 0 0 1px #282b3d66,inset 0 0 0 2px #ffffff57}
+.device img{width:100%;border-radius:8%/3.6%;box-shadow:0 0 0 2px #111324}
+.pair .device{position:absolute;display:block;width:46%;left:12%;top:0;transform:rotate(-5deg);transition:transform .6s var(--ease)}
+.pair .rear{width:41%;left:55%;top:10%;transform:rotate(8deg);z-index:-1}
+.pair .front:hover{transform:translateY(-6px) rotate(-3deg)}
+.pair .rear:hover{transform:translate(6px,-6px) rotate(6deg)}
+.gallery{padding-block:clamp(56px,7vw,102px) clamp(62px,8vw,120px)}
+h2{font-size:clamp(30px,3.1vw,44px);letter-spacing:-.035em;line-height:1.32;font-weight:750}
+.sub{color:var(--copy);font-size:16px;margin-top:12px}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:44px}
+.shot{display:block}
+.shot img{width:100%;border-radius:7.5%/3.375%;box-shadow:0 0 0 1px #203f6617,0 4px 6px #19356808,0 14px 30px -10px #273f782e;transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+.caption{display:flex;align-items:center;justify-content:space-between;line-height:1.5;margin-top:22px;font-weight:650;font-size:18px}
+.caption svg{color:#5d718a;width:17px}
+.shot small{display:block;color:var(--copy);margin-top:4px;font-size:14px}
+.guide{background:#f5f8fd;border-block:1px solid #e7eef8;padding:clamp(52px,6vw,90px) 0}
+.guide .wrap{display:grid;grid-template-columns:40% 56%;justify-content:space-between}
+.guide .eyebrow{margin:0 0 14px}
+.guide .jump{color:var(--accent);margin-top:26px;width:fit-content}
+details{border-bottom:1px solid #d7e1ee}
+summary{display:flex;align-items:center;justify-content:space-between;gap:22px;list-style:none;cursor:pointer;padding:21px 0;font-weight:620;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:11px;height:11px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;margin-right:5px}
+details[open] summary:after{background-size:100% 1.5px,0 0}
+summary:hover,details[open] summary{color:var(--accent)}
+details p{padding:0 6% 24px 0;color:var(--copy);line-height:1.9}
+details a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.footer{gap:20px;font-size:14px;color:var(--copy);padding:36px 0}
+.footer .logo{font-size:20px;color:var(--ink);margin-right:auto}
+.footer .logo svg{width:26px;height:26px}
+.round{display:grid;place-items:center;border-radius:50%;width:44px;height:44px}
+.round svg{width:21px;height:21px}
+.control{display:none;gap:10px}
+button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){
+ .shot:hover img{transform:translateY(-6px);box-shadow:0 0 0 1px #203f6617,0 12px 15px #19356808,0 18px 34px -10px #273f7842}
+ .shot:hover .caption,.shot:hover svg{color:var(--accent)}
+ .action:hover{transform:translateY(-2px);box-shadow:0 12px 24px -5px #4b43cf66,0 2px 4px #4840b22b}
+ .ghost:hover,.round:enabled:hover{transform:translateY(-2px);background:white}
+}
+.action:active,.ghost:active,.round:enabled:active{transform:scale(.97);box-shadow:inset 0 2px 4px #0a25402b}
+dialog{background:none;color:white;padding:0;border:none;max-width:100%;max-height:100%;width:min(96vw,680px);overflow:visible}
+dialog::backdrop{background:#09162de8}
+html:has(dialog[open]){overflow:hidden}
+.viewerbar{width:min(94%,430px);margin:0 auto 14px;font-size:17px}
+.viewerbar small{margin-left:11px;color:#c9cee7;letter-spacing:.08em}
+dialog .round{color:white;box-shadow:none;background:#ffffff14;border:1px solid #ffffff36}
+@media(hover:hover){dialog .round:hover:enabled{color:var(--ink)}}
+.preview{display:flex;justify-content:center;align-items:center;gap:24px}
+.preview img{min-width:0;max-width:76%;max-height:79vh;max-height:79dvh;border-radius:18px;touch-action:pan-y pinch-zoom}
+.preview .round{flex:none}
+@media(max-width:980px){
+ .wrap{width:90%}
+ .hero{min-height:540px;padding-block:30px 66px}
+ .copy{padding:0}
+ .lead{max-width:21em}
+ h1{font-size:clamp(40px,5.55vw,54px)}
+ .call{gap:18px}
+ .action{font-size:16px;padding:14px 20px}
+ .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -5.55% -26px;gap:24px;padding:22px 5.55% 26px;scroll-padding-inline:5%;overscroll-behavior-x:contain}
+ .shot{width:27%;flex:none;scroll-snap-align:start}
+ .control{display:flex}
+ .guide .wrap{grid-template-columns:35% 61%}
+}
+@media(max-width:740px){
+ header{height:68px}
+ .logo{font-size:21px;gap:8px}
+ .logo svg{width:29px;height:29px}
+ nav{gap:18px;font-size:14px}
+ .ghost{padding:7px 12px}
+ .hero{display:block;padding:36px 0 27px;text-align:center;min-height:0}
+ .eyebrow,.call{justify-content:center}
+ .eyebrow{font-size:12px}
+ .eyebrow:before{display:none}
+ h1{font-size:clamp(39px,10.7vw,54px);line-height:1.2;margin:14px 0 16px;letter-spacing:-.04em}
+ .lead{font-size:15px;margin:auto;max-width:24em;line-height:1.78;text-wrap:balance}
+ .call{margin:22px 0 13px;gap:24px}
+ .meta{font-size:12px}
+ .pair{width:min(98%,405px);margin:35px auto 0}
+ .pair .front{left:7%;width:47%}
+ .pair .rear{left:52%;width:43%}
+ .ribbons{top:47%}
+ .ribbons i{width:175%;left:-12%;height:36%;bottom:10%}
+ .ribbons i:nth-child(2){left:-5%;bottom:18%}
+ .ribbons i:nth-child(3){left:20%;bottom:-1%}
+ .guide .wrap{display:block}
+ .guide .jump{margin:14px 0 12px}
+ summary{font-size:16px}
+ .sub,details p{font-size:15px}
+ .shot{width:42%}
+ .rail{gap:20px}
+ .footer{gap:16px;padding-block:27px}
+}
+@media(max-width:570px){
+ nav a[href="#guide"]{display:none}
+ .gallery .sub{font-size:14px;margin-top:8px}
+ .row{align-items:flex-start}
+ .control{gap:7px}
+ .control .round{width:38px;height:38px}
+ .shot{width:66%}
+ .preview{position:relative;padding-bottom:56px}
+ .preview img{max-width:94%;max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}
+ .preview .round{position:absolute;bottom:0}
+ .prev{right:calc(50% + 10px)}.next{left:calc(50% + 10px)}
+ .footer .logo{margin-right:auto}
+ .footer{font-size:13px}
+}
+@media(max-width:370px){
+ .control{display:none}
+ .shot{width:78%}
+ nav{gap:12px;font-size:13px}
+ .lead{font-size:14px}
+ .call{gap:16px}
+}
+@media(min-width:571px) and (max-height:530px){.viewerbar{margin-bottom:5px}.preview img{max-height:calc(100dvh - 80px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<main>
+<div class="mast">
+ <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="wrap">
+  <header><a class="logo" href="#top" aria-label="衡记，返回顶部"><svg viewBox="0 0 54 54" aria-hidden="true"><path fill="#5d54e9" d="M0 11L25 0v13L0 24zM0 30l25-11v13L0 43zM29 12L54 1v32L29 44z"/><path fill="#9793fe" d="M7 46l47-7v6L7 54z"/></svg>衡记</a>
+   <nav aria-label="主导航">
+    <a href="#gallery">界面预览</a>
+    <a href="#guide">使用指南</a>
+    <a class="ghost" href="https://github.com/kahomesl/hengji-releases">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+   </nav>
+  </header>
+  <section class="hero" aria-label="衡记个人账本">
+   <div class="copy">
+    <div class="eyebrow">ANDROID 个人账本</div>
+    <h1>从日常花销，<br><span>到每一笔投资。</span></h1>
+    <p class="lead">把收支、存款和持仓放进同一本账。<br>多币种折合人民币汇总，账本在本机加密保存。</p>
+    <div class="call">
+     <a class="action" href="https://github.com/kahomesl/hengji-releases/releases/download/v1.8/Hengji-1.8.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Android 版</a>
+     <a class="jump" href="#gallery">浏览截图 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <p class="meta">v1.8　·　全部功能免费　·　无需注册　·　无广告</p>
+   </div>
+   <div class="pair"><a class="device front" href="screens/overview.png" data-shot="0" aria-label="放大查看总览"><img src="screens/overview.png" alt="衡记总览 · 查看净资产走势与本月结余" width="1080" height="2400" style="height:auto" fetchpriority="high"></a><a class="device rear" href="screens/invest.png" data-shot="4" aria-label="放大查看投资"><img src="screens/invest.png" alt="衡记投资 · 按市场查看持仓和盈亏" width="1080" height="2400" style="height:auto" fetchpriority="high"></a></div>
+  </section>
+ </div>
+</div>
+<section id="gallery" class="gallery wrap">
+ <div class="row">
+  <div><h2>五个常用界面</h2><p class="sub">来自内置示例账本，点击可放大。</p></div>
+  <div class="control"><button type="button" class="round" aria-label="向前浏览"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><button type="button" class="round" aria-label="向后浏览"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="rail"><a class="shot" href="screens/overview.png" data-shot="0" aria-label="放大查看总览"><img src="screens/overview.png" alt="衡记总览 · 查看净资产走势与本月结余" width="1080" height="2400" style="height:auto" loading="lazy"><span class="caption">总览<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span><small>查看净资产走势与本月结余</small></a>
+  <a class="shot" href="screens/details.png" data-shot="1" aria-label="放大查看明细"><img src="screens/details.png" alt="衡记明细 · 按月份、账户或金额查流水" width="1080" height="2400" style="height:auto" loading="lazy"><span class="caption">明细<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span><small>按月份、账户或金额查流水</small></a>
+  <a class="shot" href="screens/entry.png" data-shot="2" aria-label="放大查看记一笔"><img src="screens/entry.png" alt="衡记记一笔 · 记录收支、转账与手续费" width="1080" height="2400" style="height:auto" loading="lazy"><span class="caption">记一笔<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span><small>记录收支、转账与手续费</small></a>
+  <a class="shot" href="screens/assets.png" data-shot="3" aria-label="放大查看资产"><img src="screens/assets.png" alt="衡记资产 · 分开管理多币种账户和存单" width="1080" height="2400" style="height:auto" loading="lazy"><span class="caption">资产<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span><small>分开管理多币种账户和存单</small></a>
+  <a class="shot" href="screens/invest.png" data-shot="4" aria-label="放大查看投资"><img src="screens/invest.png" alt="衡记投资 · 按市场查看持仓和盈亏" width="1080" height="2400" style="height:auto" loading="lazy"><span class="caption">投资<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span><small>按市场查看持仓和盈亏</small></a></div>
+</section>
+<section id="guide" class="guide">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">使用指南</p><h2>第一次用衡记</h2>
+   <a class="jump" href="https://github.com/kahomesl/hengji-releases/releases/latest">查看最新正式版 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </div>
+  <div>
+   <details open><summary>如何安装和更新？</summary><p>支持 Android 9 及以上的 64 位设备（arm64-v8a、x86_64）。下载 <a href="https://github.com/kahomesl/hengji-releases/releases/download/v1.8/Hengji-1.8.apk">衡记 1.8 安装包</a>，打开 APK 按系统提示安装。1.7 起可在「账本设置 → 版本更新」检查新版。建议先导出加密备份，再直接覆盖安装，避免卸载或清除数据。</p></details>
+   <details><summary>可以先试用，再录入自己的数据吗？</summary><p>点右上角的设置，选择「浏览示例账本」。可以试着记一笔、查明细或查看投资盈亏。退出后，示例改动会清除，个人账本不受影响。</p></details>
+   <details><summary>转账和存定期会计入支出吗？</summary><p>转账本金只在账户之间移动，另付的手续费才计入支出。转存定期时可选扣款账户，补录已有存单时不会重复扣款。支取时，实收利息计入收入。</p></details>
+   <details><summary>账本存在哪里？换机怎么办？</summary><p>个人账本加密保存在手机上，记账无需联网。截图识别在本机完成，通知识别需要你主动授权。换机前先在设置中导出加密备份，妥善保管文件和密码，再到新手机上恢复。</p></details>
+   <details><summary>投资行情和汇率如何更新？</summary><p>开启「每日行情」后，按市场查询公开报价和参考汇率，数据可能延迟。行情服务会收到查询的证券或基金代码。买卖、分红和实际交割金额由你登记。估值更新不会改写历史收支。</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap footer"><a class="logo" href="#top" aria-label="衡记，返回顶部"><svg viewBox="0 0 54 54" aria-hidden="true"><path fill="#5d54e9" d="M0 11L25 0v13L0 24zM0 30l25-11v13L0 43zM29 12L54 1v32L29 44z"/><path fill="#9793fe" d="M7 46l47-7v6L7 54z"/></svg>衡记</a><a class="footlink" href="https://github.com/kahomesl/hengji-releases/releases">历史版本</a><a class="footlink" href="https://github.com/kahomesl/hengji-releases">GitHub 仓库 ↗</a></footer>
+<dialog aria-labelledby="viewtitle">
+ <div class="viewerbar"><div aria-live="polite"><strong id="viewtitle"></strong><small></small></div>
+ <button type="button" class="round close" aria-label="关闭预览" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <div class="preview">
+  <button type="button" class="round prev" aria-label="上一张"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+  <img alt="">
+  <button type="button" class="round next" aria-label="下一张"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+ </div>
+</dialog>
+<script>
+const one=q=>document.querySelector(q)
+const rail=one('.rail'), shots=Array.from(rail.children)
+const [before,after]=document.querySelectorAll('.control button')
+function edges(){
+ before.disabled=rail.scrollLeft<2
+ after.disabled=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<2
+}
+function step(dir){rail.scrollBy({left:dir*(shots[1].offsetLeft-shots[0].offsetLeft)})}
+before.onclick=()=>step(-1)
+after.onclick=()=>step(1)
+rail.addEventListener('scroll',edges,{passive:true})
+window.addEventListener('resize',edges)
+edges()
+const viewer=one('dialog'),photo=one('.preview img')
+let index=0,origin=null
+function show(n){
+ index=(n+shots.length)%shots.length
+ const target=shots[index]
+ photo.src=target.href
+ photo.alt=target.querySelector('img').alt
+ one('#viewtitle').textContent=target.querySelector('.caption').textContent
+ one('.viewerbar small').textContent=(index+1)+' / '+shots.length
+}
+document.querySelectorAll('[data-shot]').forEach(link=>link.addEventListener('click',e=>{
+ if(!viewer.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ show(Number(link.dataset.shot))
+ viewer.showModal()
+}))
+one('.close').onclick=()=>viewer.close()
+one('.prev').onclick=()=>show(index-1)
+one('.next').onclick=()=>show(index+1)
+viewer.addEventListener('click',e=>{if(e.target===viewer||e.target===one('.preview'))viewer.close()})
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}
+})
+photo.addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true})
+photo.addEventListener('touchcancel',()=>{origin=null})
+photo.addEventListener('touchend',e=>{
+ if(!origin||e.touches.length)return
+ const t=e.changedTouches[0],dx=t.clientX-origin.clientX,dy=t.clientY-origin.clientY
+ origin=null
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx>0?-1:1))
+})
+</script>
+</body>
+</html>
