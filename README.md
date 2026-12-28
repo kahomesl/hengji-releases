@@ -1,54 +1,133 @@
 <p align="center">
-  <a href="https://kahomesl.github.io/hengji-releases/"><img src="docs/cover.png" width="100%" alt="衡记 · Android 个人账本。收支、存款与投资，放在同一本账里。"></a>
+  <a href="https://kahomesl.github.io/hengji-releases/"><img src="docs/cover.png" width="100%" alt="衡记 2.0，Android 个人账本。浅色总览与深色投资页面。"></a>
 </p>
+<p align="center">
+  <a href="https://github.com/kahomesl/hengji-releases/releases/download/v2.0.0/Hengji-2.0.0.apk"><strong>下载 APK ↓</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/"><strong>产品主页 ↗</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/#tour">新版功能</a>
+</p>
+
+**衡记 2.0** 是一款免费、无广告的 Android 个人账本，把日常开销、银行存款和投资放在同一本账里。你可以从一笔退款查回原单，从年度结余看到当月收支，也能把券商交割单上的扣款与原先的估算逐笔核对。
+
+<p align="center"><sub>截图来自 2.0.0 正式版，基于内置示例数据补录虚构交易，金额和报价仅供演示。点击图片可看原图。</sub></p>
+
+## 退了 68 元，实际花了多少？
+
+超市结账 **268 元**，一笔扣款分成居家 168 元、购物 100 元。第二天退回 68 元，原单上能看到已退金额和剩余可退的 **200 元**。退款在到账当月冲减支出，分类预算也会按原单比例回补。分次报销同样能追溯到原单。
 
 <p align="center">
-  <a href="https://kahomesl.github.io/hengji-releases/"><strong>产品主页 ↗</strong></a>　 · 　<a href="https://github.com/kahomesl/hengji-releases/releases/latest"><strong>下载 Android 版 ↓</strong></a>　 · 　<a href="#安装与升级">安装与升级</a>　 · 　<a href="https://github.com/kahomesl/hengji-releases/releases">历史版本</a>
+  <a href="docs/screens/split.png"><img src="docs/screens/split.png" alt="衡记 2.0 · 拆分支出" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/refund.png"><img src="docs/screens/refund.png" alt="衡记 2.0 · 原单退款" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/details.png"><img src="docs/screens/details.png" alt="衡记 2.0 · 明细" width="30%"></a>
 </p>
+<p align="center"><sub>拆分支出　 · 　原单退款　 · 　明细</sub></p>
 
-## 日常记账
+[在主页逐步查看这笔消费 →](https://kahomesl.github.io/hengji-releases/#refund)
 
-**衡记** 把收支、账户余额和投资盈亏分开记录。打开总览，先看这个月结余多少，再从明细里找出钱花在了哪里。记一笔时可以直接选择分类、付款账户和日期。
+## 房租到期，确认后入账
+
+房租、订阅、工资可以按周、月、季或年设置。到期时可以确认实付金额、跳过本期或暂停计划。每月的总预算和分类额度可单独设置。打开年度报告，点某个月就能查看当月收支。
 
 <p align="center">
-  <a href="docs/screens/overview.png"><img src="docs/screens/overview.png" alt="衡记 · 总览，查看净资产走势与月度预算" width="30%"></a>&nbsp;&nbsp;
-  <a href="docs/screens/details.png"><img src="docs/screens/details.png" alt="衡记 · 明细，按月份、账户、分类或金额筛选" width="30%"></a>&nbsp;&nbsp;
-  <a href="docs/screens/entry.png"><img src="docs/screens/entry.png" alt="衡记 · 记一笔，输入餐饮支出 38.50 元" width="30%"></a>
+  <a href="docs/screens/plans.png"><img src="docs/screens/plans.png" alt="衡记 2.0 · 周期账单与报销" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/budget.png"><img src="docs/screens/budget.png" alt="衡记 2.0 · 分类预算" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/annual.png"><img src="docs/screens/annual.png" alt="衡记 2.0 · 年度报告" width="30%"></a>
 </p>
-<p align="center"><strong>总览　 · 　明细　 · 　记一笔</strong></p>
+<p align="center"><sub>周期账单与报销　 · 　分类预算　 · 　年度报告</sub></p>
 
-## 资产与投资
+## 活期、定期与持仓
 
-同一家银行可以按开户地区分别管理，每个账户下都能记录多种货币和多笔存单。境外银行的投资账户可共用同币种活期或独立记录资金。同一只股票可合并查看，点开能逐户核对持仓和交易。投资页按市场查看股票、基金、ETF 和数字货币现货，区分港股通的人民币结算、港股直投的港币结算和美股的美元结算。
+同一家银行可以按开户地区分开管理。一个账户里能放多种货币、多笔存单和投资资金。存定期可以从活期转入，也可直接补录已有存单。**2.0 支持部分提前支取和到期续存**，本金在账户间转移，实收利息才计入收入。
 
 <p align="center">
-  <a href="docs/screens/assets.png"><img src="docs/screens/assets.png" alt="衡记 · 资产，查看资产分布与各账户余额" width="35%"></a>　　　
-  <a href="docs/screens/invest.png"><img src="docs/screens/invest.png" alt="衡记 · 投资，查看持仓市值与盈亏" width="35%"></a>
+  <a href="docs/screens/assets.png"><img src="docs/screens/assets.png" alt="衡记 2.0 · 资产" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/deposits.png"><img src="docs/screens/deposits.png" alt="衡记 2.0 · 定期存单" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/reconcile.png"><img src="docs/screens/reconcile.png" alt="衡记 2.0 · 余额对账" width="30%"></a>
 </p>
-<p align="center"><strong>资产　 · 　投资</strong></p>
+<p align="center"><sub>资产　 · 　定期存单　 · 　余额对账</sub></p>
 
-<p align="center"><sub>以上截图来自衡记 1.8 内置示例账本，金额和持仓均为虚构。<a href="https://kahomesl.github.io/hengji-releases/#gallery">放大浏览全部界面 ↗</a></sub></p>
+**余额对不上时**，先选对账日，再填银行的日终余额。示例里两边相差 32.60 元，可以逐笔勾选已核实的流水，差额归零后再确认。核对过程不会自动改写余额。[查看余额对账和逐笔勾选 →](https://kahomesl.github.io/hengji-releases/#accounts)
 
-## 一笔钱，只算一次
+## 港股通实扣多少人民币？
 
-- **存定期**　从活期转存时扣减本金，补录已有存单不会再次扣款。支取时只有实收利息计入收入。
-- **跨币转账**　转出 100 美元、另付 2 美元手续费，账户共扣 102 美元。转入账户记实际到账金额，只有手续费计入支出。
-- **支付通知**　同一笔消费可能同时收到银行和支付平台的通知。疑似重复的记录会留在本机，等你核对再入账。
+示例里买入 100 股，每股 350 港元。先按汇率和税费估算扣款 **¥29,778.00**。交割单到手后，输入含税费的实付净额 **¥29,836.50**，确认后替换原估算，账户只多扣 **¥58.50**。
+
+<p align="center">
+  <a href="docs/screens/invest.png"><img src="docs/screens/invest.png" alt="衡记 2.0 · 投资" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/performance.png"><img src="docs/screens/performance.png" alt="衡记 2.0 · 待交割与期间收益" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/settle.png"><img src="docs/screens/settle.png" alt="衡记 2.0 · 港股通交割核对" width="30%"></a>
+</p>
+<p align="center"><sub>投资　 · 　待交割与期间收益　 · 　港股通交割核对</sub></p>
+
+同一只股票可合并查看，再按券商核对持仓和成本。港股通与港股直投保留各自的结算币种。投资页还可按市场和账户筛选、查看期间收益，在原币成本明确时区分股价与汇率对盈亏的影响。[看港股通核对步骤 →](https://kahomesl.github.io/hengji-releases/#investing)
+
+## 浅色与深色外观
+
+总览看本月结余和净资产走势。在明细中按月份、分类、账户和金额查找流水。点中间的加号记录一笔收支或转账，跨币种转账可以单独写手续费。打开「显示与提醒」，可切换浅色、深色或跟随系统。
+
+<p align="center">
+  <a href="docs/screens/overview.png"><img src="docs/screens/overview.png" alt="衡记 2.0 · 总览" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/entry.png"><img src="docs/screens/entry.png" alt="衡记 2.0 · 记一笔" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/nightinvest.png"><img src="docs/screens/nightinvest.png" alt="衡记 2.0 · 深色投资" width="30%"></a>
+</p>
+<p align="center"><sub>总览　 · 　记一笔　 · 　深色投资</sub></p>
+
+<details>
+<summary><strong>展开查看深色总览、明细、记一笔和资产</strong></summary>
+
+<p align="center">
+  <a href="docs/screens/night.png"><img src="docs/screens/night.png" alt="衡记 2.0 · 深色总览" width="43%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/nightdetails.png"><img src="docs/screens/nightdetails.png" alt="衡记 2.0 · 深色明细" width="43%"></a>
+</p>
+<p align="center"><sub>深色总览　 · 　深色明细</sub></p>
+
+<p align="center">
+  <a href="docs/screens/nightentry.png"><img src="docs/screens/nightentry.png" alt="衡记 2.0 · 深色记一笔" width="43%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/nightassets.png"><img src="docs/screens/nightassets.png" alt="衡记 2.0 · 深色资产" width="43%"></a>
+</p>
+<p align="center"><sub>深色记一笔　 · 　深色资产</sub></p>
+
+</details>
+
+[在产品主页切换全部五页的浅色和深色外观 →](https://kahomesl.github.io/hengji-releases/#gallery)
+
+## 误删、恢复和换机
+
+以下操作在个人账本中使用，试用时请先退出示例模式。
+
+- **删错一笔**　流水回收站保留最近 100 笔删除记录，恢复时会检查关联账户和交易。
+- **恢复整本账**　可在重要改动前手动创建恢复点。开启每日自动保留后，每天首次修改前保存一份，最多 7 份。点开可先核对笔数，确认后才覆盖。
+- **换手机**　本机恢复点会随卸载一起丢失。请另行导出加密备份，妥善保存文件和密码。
+
+<p align="center">
+  <a href="docs/screens/recover.png"><img src="docs/screens/recover.png" alt="衡记 2.0 · 本机恢复点" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/restore.png"><img src="docs/screens/restore.png" alt="衡记 2.0 · 恢复预览" width="30%"></a>&nbsp;&nbsp;
+  <a href="docs/screens/backup.png"><img src="docs/screens/backup.png" alt="衡记 2.0 · 加密备份" width="30%"></a>
+</p>
+<p align="center"><sub>本机恢复点　 · 　恢复预览　 · 　加密备份</sub></p>
+
+### 2.0 还有这些变化
+
+- 导入人民币 CSV 时按资金账户预览。疑似重复的行默认不勾选，银行与支付平台的重复通知也会留待核对。
+- 信用卡支持分期和还款提醒，贷款还款时可以分开记录本金和利息。可选的到期通知隐藏名称与金额。
+- 投资记录支持拆送股、红利再投、USDT 计价、币币兑换和跨交易所划转。
+
+[查看 2.0.0 完整版本说明](https://github.com/kahomesl/hengji-releases/releases/tag/v2.0.0)　·　[历史版本](https://github.com/kahomesl/hengji-releases/releases)
 
 ## 安装与升级
 
 支持 **Android 9 及以上** 的 64 位设备（arm64-v8a、x86_64），面向 Android 17。全部功能免费，无需注册，无广告。
 
-1. 打开[最新正式版](https://github.com/kahomesl/hengji-releases/releases/latest)，在 **Assets** 下选择以 `.apk` 结尾的安装包。
+1. [下载安装包](https://github.com/kahomesl/hengji-releases/releases/download/v2.0.0/Hengji-2.0.0.apk)，按系统提示完成安装。也可在[最新正式版](https://github.com/kahomesl/hengji-releases/releases/latest)的 **Assets** 下选择 APK。
 2. 首次安装后，可在 **账本设置 → 浏览示例账本** 试记。退出后，示例改动不会写入个人账本。
 3. 从 1.9.3 起，进入 **账本设置 → 版本更新 → 检查更新**，点 **下载新版**。在应用内完成下载和校验后，点 **安装新版**，按 Android 提示确认更新。1.9.2 及更早版本请先从[正式发布页](https://github.com/kahomesl/hengji-releases/releases/latest)下载 APK 覆盖安装。
 
 > [!IMPORTANT]
 > 升级前建议在 **账本设置 → 导出加密备份** 保存一份副本，妥善保管密码。请直接覆盖安装。**不要卸载旧版或清除应用数据**，否则可能丢失本地账本。
 
-## 应用锁
+## 应用锁与桌面小组件
 
 在 **账本设置 → 应用锁** 设置独立密码后，可选择指纹或九宫格图案解锁。离开应用会自动锁定。指纹由 Android 验证，部分机型也允许其他强生物识别。应用密码无法在线找回，请妥善保管加密备份和备份密码。
+
+桌面可添加 2×1、4×1、2×2 和 4×2 等尺寸的小组件。可在账本设置里控制金额显示。开启应用锁后，桌面仅保留快捷入口。
 
 ## 数据与联网
 
@@ -57,7 +136,7 @@
 <details>
 <summary><strong>前台刷新与每日行情会发送什么？</strong></summary>
 
-投资页默认在前台每 15 秒尝试查询股价，每 60 秒尝试查询港元和美元参考汇率，可随时关闭。每日行情默认关闭。开启后，应用按市场查询公开报价和参考汇率，证券或基金代码会发往相应行情服务。报价可能延迟，买卖、分红和实际结算金额需自行登记。账本按北京时间记日，以人民币汇总，估值更新不会改写历史收支。
+投资页默认在前台每 15 秒尝试查询股价，每 60 秒尝试查询港元和美元参考汇率，可随时关闭。每日行情默认关闭。开启后，应用按市场查询公开报价和参考汇率，联网搜索时会发送搜索词，查询报价时会发送相应证券或基金代码。报价可能延迟，买卖、分红和实际结算金额需自行登记。账本按北京时间记日，以人民币汇总，估值更新不会改写历史收支。
 </details>
 
 <details>
