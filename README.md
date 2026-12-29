@@ -2,7 +2,7 @@
   <a href="https://kahomesl.github.io/hengji-releases/"><img src="docs/cover.png" width="100%" alt="衡记 2.0，Android 个人账本。浅色总览与深色投资页面。"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/kahomesl/hengji-releases/releases/download/v2.0.1/Hengji-2.0.1.apk"><strong>下载 APK ↓</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/"><strong>产品主页 ↗</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/#tour">新版功能</a>
+  <a href="https://github.com/kahomesl/hengji-releases/releases/download/v2.0.4/Hengji-2.0.4.apk"><strong>下载 APK ↓</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/"><strong>产品主页 ↗</strong></a>　 · 　<a href="https://kahomesl.github.io/hengji-releases/#tour">新版功能</a>
 </p>
 
 **衡记 2.0** 是一款免费、无广告的 Android 个人账本，把日常开销、银行存款和投资放在同一本账里。你可以从一笔退款查回原单，从年度结余看到当月收支，也能把券商交割单上的扣款与原先的估算逐笔核对。
@@ -116,13 +116,13 @@
 - 信用卡支持分期和还款提醒，贷款还款时可以分开记录本金和利息。可选的到期通知隐藏名称与金额。
 - 投资记录支持拆送股、红利再投、USDT 计价、币币兑换和跨交易所划转。
 
-[查看 2.0.1 版本说明](https://github.com/kahomesl/hengji-releases/releases/tag/v2.0.1)　·　[历史版本](https://github.com/kahomesl/hengji-releases/releases)
+[查看 2.0.4 版本说明](https://github.com/kahomesl/hengji-releases/releases/tag/v2.0.4)　·　[历史版本](https://github.com/kahomesl/hengji-releases/releases)
 
 ## 安装与升级
 
 支持 **Android 9 及以上** 的 64 位设备（arm64-v8a、x86_64），面向 Android 17。全部功能免费，无需注册，无广告。
 
-1. [下载安装包](https://github.com/kahomesl/hengji-releases/releases/download/v2.0.1/Hengji-2.0.1.apk)，按系统提示完成安装。也可在[最新正式版](https://github.com/kahomesl/hengji-releases/releases/latest)的 **Assets** 下选择 APK。
+1. [下载安装包](https://github.com/kahomesl/hengji-releases/releases/download/v2.0.4/Hengji-2.0.4.apk)，按系统提示完成安装。也可在[最新正式版](https://github.com/kahomesl/hengji-releases/releases/latest)的 **Assets** 下选择 APK。
 2. 首次安装后，可在 **账本设置 → 浏览示例账本** 试记。退出后，示例改动不会写入个人账本。
 3. 从 1.9.3 起，进入 **账本设置 → 版本更新 → 检查更新**，点 **下载新版**。在应用内完成下载和校验后，点 **安装新版**，按 Android 提示确认更新。1.9.2 及更早版本请先从[正式发布页](https://github.com/kahomesl/hengji-releases/releases/latest)下载 APK 覆盖安装。
 
