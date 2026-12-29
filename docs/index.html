@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8faff">
-<title>衡记 2.0 · 收支、存款与投资 | Android 个人账本</title>
-<meta name="description" content="衡记 2.0 支持原单退款、分类拆分、周期账单、分月预算、定期续存、港股通交割核对和本机恢复点。无需注册，数据在本机加密保存，全部功能免费。">
-<meta property="og:title" content="衡记 2.0 · Android 个人账本">
+<title>衡记 2.1 · 收支、存款与投资 | Android 个人账本</title>
+<meta name="description" content="衡记 2.1 支持多来源账单核对、未来 30 天余额预测、记账模板、原单退款、分类拆分、周期账单、分月预算、定期续存、港股通交割核对和本机恢复点。无需注册，数据在本机加密保存，全部功能免费。">
+<meta property="og:title" content="衡记 2.1 · Android 个人账本">
 <meta property="og:image" content="https://kahomesl.github.io/hengji-releases/cover.png?v=2.0.0">
 <meta property="og:image:alt" content="衡记 2.0 浅色总览和深色投资界面">
 <meta property="og:url" content="https://kahomesl.github.io/hengji-releases/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="从退货冲减支出到港股通交割，跟着示例账本看 2.0 新功能。支持深浅外观，全部功能免费。">
+<meta property="og:description" content="核对多份付款凭证，查看未来 30 天的余额和资金缺口。支持深浅外观，全部功能免费。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2054%2054%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%235d54e9%22%20d%3D%22M0%2011L25%200v13L0%2024zM0%2030l25-11v13L0%2043zM29%2012L54%201v32L29%2044z%22%2F%3E%3Cpath%20fill%3D%22%239793fe%22%20d%3D%22M7%2046l47-7v6L7%2054z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -303,21 +303,21 @@ h1{font-weight:820;line-height:1.2;letter-spacing:-.05em}
   </header>
   <section class="hero" aria-label="衡记个人账本">
    <div class="copy">
-    <div class="eyebrow">衡记 2.0　/　Android 个人账本</div>
+    <div class="eyebrow">衡记 2.1　/　Android 个人账本</div>
     <h1>从一笔开销，<br><span>到全部资产。</span></h1>
-    <p class="lead">这个月还剩多少预算，哪笔存单快到期，<br>持仓盈亏多少？打开衡记就知道。</p>
+    <p class="lead">还款日之前，卡里的钱够用吗？<br>把账单和定投放进未来 30 天，一眼看清缺口。</p>
     <div class="call">
-     <a class="action" href="https://github.com/kahomesl/hengji-releases/releases/download/v2.0.4/Hengji-2.0.4.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Android 版</a>
+     <a class="action" href="https://github.com/kahomesl/hengji-releases/releases/download/v2.1.0/Hengji-2.1.0.apk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Android 版</a>
      <a class="jump" href="#tour">看新功能 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <p class="meta">v2.0.4　·　全部免费　·　无广告　·　本机加密</p>
+    <p class="meta">v2.1.0　·　全部免费　·　无广告　·　本机加密</p>
    </div>
    <div class="pair"><a class="device front" href="screens/overview.png" data-shot="overview" aria-label="放大查看总览"><img src="screens/overview.png" alt="衡记总览 · 查看净资产走势与本月结余" width="1080" height="2400" style="height:auto" fetchpriority="high"></a><a class="device rear" href="screens/nightinvest.png" data-shot="nightinvest" aria-label="放大查看深色投资"><img src="screens/nightinvest.png" alt="深色模式 · 按市场查看持仓和盈亏" width="1080" height="2400" style="height:auto" fetchpriority="high"></a></div>
   </section>
  </div>
 </div>
 <section class="tour wrap" id="tour" aria-labelledby="what">
- <div class="row"><div><p class="eyebrow">衡记 2.0</p><h2 id="what">新版能做什么？</h2></div>
+ <div class="row"><div><p class="eyebrow">示例账本</p><h2 id="what">跟着一笔账看功能</h2></div>
  <nav aria-label="按场景看新功能" class="tourLinks"><a href="#refund" aria-current="true">日常收支</a><a href="#budget" aria-current="false">每月计划</a><a href="#accounts" aria-current="false">存款对账</a><a href="#investing" aria-current="false">港股通</a><a href="#restore" aria-current="false">备份恢复</a></nav></div>
 <article class="panel" id="refund">
  <div class="info"><h3>退了 68 元，这笔花了多少？</h3>
@@ -372,10 +372,11 @@ h1{font-weight:820;line-height:1.2;letter-spacing:-.05em}
  <div class="wrap">
   <div>
    <p class="eyebrow">使用指南</p><h2>第一次用衡记</h2>
-   <a class="jump" href="https://github.com/kahomesl/hengji-releases/releases/tag/v2.0.4">查看 2.0.4 版本说明 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+   <a class="jump" href="https://github.com/kahomesl/hengji-releases/releases/tag/v2.1.0">查看 2.1.0 版本说明 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </div>
   <div>
-   <details open><summary>如何安装和更新？</summary><p>支持 Android 9 及以上的 64 位设备（arm64-v8a、x86_64）。下载 <a href="https://github.com/kahomesl/hengji-releases/releases/download/v2.0.4/Hengji-2.0.4.apk">衡记 2.0.4 安装包</a>，打开 APK 按系统提示安装。升级前建议先导出加密备份，保留旧版直接覆盖安装。1.9.3 起，在「账本设置 → 版本更新」检查并下载新版，校验完成后点「安装新版」，按系统提示确认更新。1.9.2 及更早版本可用上方安装包升级。</p></details>
+   <details><summary>2.1 新增了什么？</summary><p>同一笔付款的通知、截图和导入记录可以关联到已有流水。对账会保留进度，改动历史转账前可查看两端影响。现金流预测按账户和币种列出未来 30 天的收支、定投和信用卡还款。记一笔支持常用模板和商户规则，小屏也能同时看到金额和数字键盘。</p></details>
+   <details open><summary>如何安装和更新？</summary><p>支持 Android 9 及以上的 64 位设备（arm64-v8a、x86_64）。下载 <a href="https://github.com/kahomesl/hengji-releases/releases/download/v2.1.0/Hengji-2.1.0.apk">衡记 2.1.0 安装包</a>，打开 APK 按系统提示安装。升级前建议先导出加密备份，保留旧版直接覆盖安装。1.9.3 起，在「账本设置 → 版本更新」检查并下载新版，校验完成后点「安装新版」，按系统提示确认更新。1.9.2 及更早版本可用上方安装包升级。已安装 2.1.0 预览版的用户，请手动下载正式包覆盖安装一次，无需卸载。</p></details>
    <details><summary>可以先试用，再录入自己的数据吗？</summary><p>点右上角的设置，选择「浏览示例账本」。可以试着记一笔、查明细或查看投资盈亏。退出后，示例改动会清除，个人账本不受影响。导入、加密备份和本机恢复点等功能在个人账本内使用。</p></details>
    <details><summary>旧账单和银行流水怎样导入？</summary><p>在「账本设置 → 导入账单」选择人民币 CSV，按资金账户预览并确认。疑似重复的记录默认不勾选。转账、退款等需要核对的项目请单独处理。误删流水可查看「流水回收站」，最多保留最近 100 笔。</p></details>
    <details><summary>支付宝基金和定投如何记账？</summary><p>持有的基金可以归在支付宝，实际从银行卡或余额宝扣款。打开「投资 → 基金定投」，按名称、简拼或六位代码查找人民币场外基金，核对 A、C 等份额类别。每期先登记实际扣款，等确认单再补录份额、申购费和确认日。待确认款和持仓只计一次。衡记不登录支付宝或代扣，单位净值取自天天基金，可能延迟。</p></details>
